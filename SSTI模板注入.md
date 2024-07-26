@@ -11,7 +11,7 @@ SSTI（Server-Side Template Injection）是一种常见的Web应用程序漏洞�
 
 参考payload：`#set($e="e");$e.getClass().forName("java.lang.Runtime").getMethod("getRuntime",null).invoke(null,null).exec("calc")`
 
-![image-20240726152216958](C:\Users\linji\AppData\Roaming\Typora\typora-user-images\image-20240726152216958.png)
+![image-20240726152216958](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726152216958.png)
 
 # 开发思路
 

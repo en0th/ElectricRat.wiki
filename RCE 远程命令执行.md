@@ -3,6 +3,30 @@
 Java RCE（Remote Code Execution）命令执行漏洞指的是通过Java应用程序漏洞，攻击者可以在受害者服务器上执行恶意代码的安全漏洞。攻击者可以通过向Java应用程序发送精心构造的恶意请求，绕过应用程序的身份验证和授权机制，最终在服务器上执行任意命令。
 该漏洞的产生原因主要是Java应用程序在处理用户输入时，没有对输入数据进行充分的验证和过滤。攻击者可以通过构造精心制作的请求，绕过应用程序的安全控制，从而在服务器上执行恶意代码。
 
+# 攻略
+
+## 1) 命令执行
+
+> 考察：了解系统命令
+
+参考payload：`hostname`
+
+![image-20240726160431254](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726160431254.png)
+
+## 2) ping操作
+
+> 考察：绕过原定的命令执行自己的命令
+
+尝试输入`127.0.0.1`，有正常的返回。
+
+![image-20240726161258026](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726161258026.png)
+
+参考payload：`127.0.0.1 | whoami`
+
+成功执行了 whoami 命令
+
+![image-20240726161424967](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726161424967.png)
+
 # 开发思路
 
 在Java中，可以执行系统命令的方法有以下几种：
