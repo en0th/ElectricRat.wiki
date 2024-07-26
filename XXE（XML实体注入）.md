@@ -17,11 +17,11 @@ XXE漏洞是指XML外部实体注入漏洞（XML External Entity Injection），
 
 任意输入用户名和密码进行提交。
 
-![image-20240726155056725](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726155056725.png)
+![image-20240726155056725](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726155056725.png)
 
 发现接口提交了XML数据，观察返回数据，发现返回了用户名信息。
 
-![image-20240726155142764](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726155142764.png)
+![image-20240726155142764](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726155142764.png)
 
 参考payload：
 
@@ -36,7 +36,7 @@ XXE漏洞是指XML外部实体注入漏洞（XML External Entity Injection），
 
 通过文件包含的方式读取到了系统文件信息。
 
-![image-20240726155310175](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726155310175.png)
+![image-20240726155310175](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726155310175.png)
 
 # 开发思路
 
