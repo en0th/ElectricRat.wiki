@@ -11,7 +11,7 @@ Java RCE（Remote Code Execution）命令执行漏洞指的是通过Java应用�
 
 参考payload：`hostname`
 
-![image-20240726160431254](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726160431254.png)
+![image-20240726160431254](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726160431254.png)
 
 ## 2) ping操作
 
@@ -19,13 +19,13 @@ Java RCE（Remote Code Execution）命令执行漏洞指的是通过Java应用�
 
 尝试输入`127.0.0.1`，有正常的返回。
 
-![image-20240726161258026](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726161258026.png)
+![image-20240726161258026](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726161258026.png)
 
 参考payload：`127.0.0.1 | whoami`
 
 成功执行了 whoami 命令
 
-![image-20240726161424967](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726161424967.png)
+![image-20240726161424967](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726161424967.png)
 
 # 开发思路
 

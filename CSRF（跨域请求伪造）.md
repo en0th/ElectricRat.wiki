@@ -13,15 +13,15 @@ CSRF漏洞可以导致用户的账户被劫持，或者攻击者可以执行不�
 
 使用`admin/123456`登录。
 
-![image-20240726161929302](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726161929302.png)
+![image-20240726161929302](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726161929302.png)
 
 观察登录流量，发现有一个接口可以获取用户信息。
 
-![image-20240726162054161](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726162054161.png)
+![image-20240726162054161](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726162054161.png)
 
 右键选择复制为 CSRF PoC
 
-![image-20240726162227124](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726162227124.png)
+![image-20240726162227124](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726162227124.png)
 
 创建任意文件夹，在文件夹下创建`index.php`，粘贴复制的内容。
 
@@ -42,17 +42,17 @@ CSRF漏洞可以导致用户的账户被劫持，或者攻击者可以执行不�
 
 点击 Submit request
 
-![image-20240726162448012](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726162448012.png)
+![image-20240726162448012](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726162448012.png)
 
 成功访问了该接口获取了数据。
 
-![image-20240726162510350](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726162510350.png)
+![image-20240726162510350](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726162510350.png)
 
 主要是没有验证`Referer`和`origin`。
 
 如果嫌弃上面步骤麻烦，也可以直接添加请求头：`Referer: http://127.0.0.1:7111/`
 
-![image-20240726162611317](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726162611317.png)
+![image-20240726162611317](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726162611317.png)
 
 ## 2）CSRF(post)
 
@@ -60,15 +60,15 @@ CSRF漏洞可以导致用户的账户被劫持，或者攻击者可以执行不�
 
 登录后，在后台点击确认修改。
 
-![image-20240726164215597](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726164215597.png)
+![image-20240726164215597](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726164215597.png)
 
 观察提交的数据包。
 
-![image-20240726164311429](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726164311429.png)
+![image-20240726164311429](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726164311429.png)
 
 将`Referer`和`Origin`都替换成`http://127.0.0.1:7111`也能访问到接口。
 
-![image-20240726164655537](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726164655537.png)
+![image-20240726164655537](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726164655537.png)
 
 ## 3）CSRF Token
 
@@ -76,19 +76,19 @@ CSRF漏洞可以导致用户的账户被劫持，或者攻击者可以执行不�
 
 登录后，在后台点击确认修改，观察流量数据包，发现会先获取`csrf_token`。
 
-![image-20240726170314940](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726170314940.png)
+![image-20240726170314940](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726170314940.png)
 
 发现修改个人信息时需要多提交一个`csrf_token`参数。
 
-![image-20240726170454419](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726170454419.png)
+![image-20240726170454419](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726170454419.png)
 
 尝试重发，发现可以CSRF Token没有起到一次请求一个CSRF Token的效果。
 
-![image-20240726170552764](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726170552764.png)
+![image-20240726170552764](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726170552764.png)
 
 尝试修改`Referer`和`Origin`发现没有校验，同上面一样的步骤制作POC即可。
 
-![image-20240726170655052](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726170655052.png)
+![image-20240726170655052](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726170655052.png)
 
 # 开发思路
 

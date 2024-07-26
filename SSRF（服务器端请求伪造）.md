@@ -17,19 +17,19 @@ SSRF漏洞通常是由于Web应用程序在处理输入时，没有对用户输�
 
 尝试获取`https://www.baidu.com/img/flexible/logo/pc/result.png`图片。
 
-![image-20240726152447923](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726152447923.png)
+![image-20240726152447923](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726152447923.png)
 
 发现我们填写的地址被填充到了`imageURL`字段。
 
-![image-20240726152507072](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726152507072.png)
+![image-20240726152507072](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726152507072.png)
 
 参考payload：`file:///C:\Windows\win.ini`
 
-![image-20240726153144340](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726153144340.png)
+![image-20240726153144340](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726153144340.png)
 
 解码之后可以看到文件内容。
 
-![image-20240726153420789](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726153420789.png)
+![image-20240726153420789](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726153420789.png)
 
 # 开发思路
 

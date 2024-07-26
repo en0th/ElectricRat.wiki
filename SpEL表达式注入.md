@@ -11,7 +11,7 @@ SpEL表达式注入漏洞通常是由于开发人员在使用SpEL表达式时，
 
 参考payload：`T(java.lang.Runtime).getRuntime().exec("calc")`
 
-![image-20240726151914543](https://github.com/en0th/ElectricRat/tree/master/pic/image-20240726151914543.png)
+![image-20240726151914543](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726151914543.png)
 
 # 开发思路
 
