@@ -40,7 +40,7 @@ XSS攻击可以达到不同的目的，但大致上有以下几种：
 
 ![image-20240724194815299](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240724194815299.png)
 
-参考payload：`\<img src =q onerror=prompt(document.cookie)\>` 即可打印cookie，HTTPOnly无法通过这种方式获取。
+参考payload：`<img src =q onerror=prompt(document.cookie)>` 即可打印cookie，HTTPOnly无法通过这种方式获取。
 
 ![image-20240724195124539](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240724195124539.png)
 
