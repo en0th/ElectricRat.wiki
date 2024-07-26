@@ -9,6 +9,28 @@ SSRF漏洞通常是由于Web应用程序在处理输入时，没有对用户输�
 3. 对Web应用程序进行安全漏洞扫描和渗透测试，及时发现和修复漏洞。
 4. 在服务器端进行安全配置，例如限制网络端口、禁用危险的系统命令等。
 
+# 攻略
+
+## 1）远程拉取图片
+
+> 考察：Java 下 SSRF 的运用
+
+尝试获取`https://www.baidu.com/img/flexible/logo/pc/result.png`图片。
+
+![image-20240726152447923](C:\Users\linji\AppData\Roaming\Typora\typora-user-images\image-20240726152447923.png)
+
+发现我们填写的地址被填充到了`imageURL`字段。
+
+![image-20240726152507072](C:\Users\linji\AppData\Roaming\Typora\typora-user-images\image-20240726152507072.png)
+
+参考payload：`file:///C:\Windows\win.ini`
+
+![image-20240726153144340](C:\Users\linji\AppData\Roaming\Typora\typora-user-images\image-20240726153144340.png)
+
+解码之后可以看到文件内容。
+
+![image-20240726153420789](C:\Users\linji\AppData\Roaming\Typora\typora-user-images\image-20240726153420789.png)
+
 # 开发思路
 
 SSRF漏洞主要有以下几个危害：

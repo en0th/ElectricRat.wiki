@@ -3,6 +3,16 @@
 SpEL表达式注入漏洞指的是攻击者通过构造恶意的SpEL（Spring Expression Language）表达式，在Spring应用程序中执行任意的Java代码，从而获取系统权限或者窃取敏感数据。SpEL表达式是Spring框架中用来动态计算表达式的一种机制，允许开发人员在配置文件或注解中使用表达式来动态设置参数值。
 SpEL表达式注入漏洞通常是由于开发人员在使用SpEL表达式时，没有对用户输入进行充分的验证和过滤，导致攻击者可以在表达式中注入恶意代码。攻击者可以通过修改请求中的参数或者请求头等信息，来触发SpEL表达式注入漏洞。
 
+# 攻略
+
+## 1）动态使用表达式
+
+> 考察：了解SpEL
+
+参考payload：`T(java.lang.Runtime).getRuntime().exec("calc")`
+
+![image-20240726151914543](C:\Users\linji\AppData\Roaming\Typora\typora-user-images\image-20240726151914543.png)
+
 # 开发思路
 
 在 SpEL 表达式中可以使用`T(Type)`来表示`java.lang.Class`实例。一旦未对用户输入进行处理就直接通过解析引擎对SpEL 表达式进行解析，就会达到 RCE 的目的。
