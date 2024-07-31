@@ -11,6 +11,8 @@ SpEL表达式注入漏洞通常是由于开发人员在使用SpEL表达式时，
 
 参考payload：`T(java.lang.Runtime).getRuntime().exec("calc")`
 
+PS：这是Windows才有的命令`calc`，如果你是按照安装文档安装的，请更换成Linux命令，可以是反弹shell、写计划任务。
+
 ![image-20240726151914543](https://github.com/en0th/ElectricRat/blob/master/pic/image-20240726151914543.png)
 
 # 开发思路
